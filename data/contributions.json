@@ -1,13 +1,12 @@
 {
   "username": "codewithutkarsh12",
-  "source": "featured_public_repos",
-  "scope": "auto-orchestrator, campusresolve-ai, DAILY-ONE-PUSHUP-INCREASE-",
-  "total": 92,
+  "source": "github_contributions",
+  "scope": "GitHub contribution calendar (credential-visible)",
+  "status": "fresh",
+  "start": "2025-12-06",
+  "end": "2026-12-05",
+  "total": 0,
   "days": [
-    {
-      "date": "2025-12-05",
-      "count": 0
-    },
     {
       "date": "2025-12-06",
       "count": 0
@@ -1294,11 +1293,11 @@
     },
     {
       "date": "2026-10-23",
-      "count": 5
+      "count": 0
     },
     {
       "date": "2026-10-24",
-      "count": 6
+      "count": 0
     },
     {
       "date": "2026-10-25",
@@ -1310,7 +1309,7 @@
     },
     {
       "date": "2026-10-27",
-      "count": 4
+      "count": 0
     },
     {
       "date": "2026-10-28",
@@ -1370,11 +1369,11 @@
     },
     {
       "date": "2026-11-11",
-      "count": 4
+      "count": 0
     },
     {
       "date": "2026-11-12",
-      "count": 49
+      "count": 0
     },
     {
       "date": "2026-11-13",
@@ -1390,11 +1389,11 @@
     },
     {
       "date": "2026-11-16",
-      "count": 7
+      "count": 0
     },
     {
       "date": "2026-11-17",
-      "count": 6
+      "count": 0
     },
     {
       "date": "2026-11-18",
@@ -1402,11 +1401,11 @@
     },
     {
       "date": "2026-11-19",
-      "count": 6
+      "count": 0
     },
     {
       "date": "2026-11-20",
-      "count": 1
+      "count": 0
     },
     {
       "date": "2026-11-21",
@@ -1426,7 +1425,7 @@
     },
     {
       "date": "2026-11-25",
-      "count": 4
+      "count": 0
     },
     {
       "date": "2026-11-26",

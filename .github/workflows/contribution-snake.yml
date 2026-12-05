@@ -33,6 +33,10 @@ jobs:
           python-version: "3.12"
 
       - name: Fetch public contribution calendar
+        env:
+          # Optional, public-only read credential; never configure a private-repo token here.
+          ACTIVITY_READ_TOKEN: ${{ secrets.ACTIVITY_READ_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: python scripts/fetch_contributions.py
 
       - name: Verify profile card generation

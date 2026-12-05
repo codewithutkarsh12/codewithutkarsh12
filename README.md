@@ -26,14 +26,14 @@
 
 ## GitHub Activity
 
-<sub>Activity cards refresh daily. When GitHub’s public contribution calendar is available, they show account-wide contributions; while profile visibility hides it, they show commits from the three featured public repositories only, clearly labelled.</sub>
+<sub>Activity cards refresh daily using GitHub’s contribution calendar when accessible. If the official API is unavailable, they retain the last verified calendar (dated and marked cached), or show a clearly labelled estimate of personal default-branch commits across discovered owned public repositories.</sub>
 
 <p align="center">
   <img src="cards/contributions.svg" alt="GitHub contributions across the year, in blue" width="100%" />
 </p>
 
 <p align="center">
-  <img src="cards/monthly.svg" alt="Last 12 months of GitHub activity, monthly contributions and streak statistics" width="100%" />
+  <img src="cards/monthly.svg" alt="GitHub activity across the rolling year, monthly totals and streak statistics" width="100%" />
 </p>
 
 <p align="center">
@@ -53,7 +53,7 @@
 | [Portfolio](https://github.com/codewithutkarsh12/utkarsh-portfolio) | 10 | V3.5 sections, deployment configuration and release checks |
 | [LUMA Drone Studio](https://github.com/codewithutkarsh12/luma-drone-studio) | 5 | Drone portrait rendering, playback and V4.1 release |
 
-<sub>Weekly snapshot uses commits attributed to this account on public repository default branches, 29 Nov–5 Dec UTC. Bot commits and other authors are excluded. This is separate from the animated cards' three-featured-repository fallback and is not an account-wide GitHub contribution count.</sub>
+<sub>Weekly snapshot uses commits attributed to this account on public repository default branches, 29 Nov–5 Dec UTC. Bot commits and other authors are excluded. This weekly snapshot is separate from the animated cards and is not an account-wide GitHub contribution count.</sub>
 <!-- WEEKLY-ACTIVITY:END -->
 
 ## Project Milestones
