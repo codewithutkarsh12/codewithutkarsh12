@@ -42,6 +42,20 @@
   <a href="https://github.com/codewithutkarsh12?tab=repositories"><img src="cards/learn.svg" alt="Learn — engineering fundamentals and continuous learning" width="32.5%" /></a>
 </p>
 
+<!-- WEEKLY-ACTIVITY:START -->
+### Weekly Activity · 29 Nov – 5 Dec 2026
+
+28 personal commits across 3 active public repositories (10 public repositories checked).
+
+| Project | Commits | Development highlights |
+| --- | ---: | --- |
+| [Animated ASCII Clear](https://github.com/codewithutkarsh12/animated-ascii-clear) | 13 | Portrait clarity, framing, motion and upload recovery |
+| [Portfolio](https://github.com/codewithutkarsh12/utkarsh-portfolio) | 10 | V3.5 sections, deployment configuration and release checks |
+| [LUMA Drone Studio](https://github.com/codewithutkarsh12/luma-drone-studio) | 5 | Drone portrait rendering, playback and V4.1 release |
+
+<sub>Weekly snapshot uses commits attributed to this account on public repository default branches, 29 Nov–5 Dec UTC. Bot commits and other authors are excluded. This is separate from the animated cards' three-featured-repository fallback and is not an account-wide GitHub contribution count.</sub>
+<!-- WEEKLY-ACTIVITY:END -->
+
 ## Project Milestones
 
 <p align="center">
