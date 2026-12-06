@@ -15,49 +15,76 @@ def start(w,h,title):
 @keyframes enter{{from{{opacity:0;transform:translateY(14px)}}to{{opacity:1;transform:translateY(0)}}}}@keyframes rise{{from{{transform:scaleY(.02);opacity:.35}}to{{transform:scaleY(1);opacity:1}}}}@keyframes tileIn{{0%{{opacity:0;transform:translateY(32px) rotate(2deg)}}70%{{opacity:1;transform:translateY(-4px) rotate(-.5deg)}}100%{{transform:translateY(0) rotate(0)}}}}@keyframes sweep{{0%,70%{{transform:translateX(-160%)}}100%{{transform:translateX(160%)}}}}@media(prefers-reduced-motion:reduce){{*,*::before,*::after{{animation:none!important;transition:none!important}}}}
 </style></defs><rect width="{w}" height="{h}" rx="18" fill="{BG}"/>'''
 def end(): return '</svg>'
+def activity_labels(d):
+ source=d.get('source','github_contributions')
+ if source=='github_contributions': return 'GITHUB CONTRIBUTIONS','contributions'
+ if source=='featured_public_repos': return 'FEATURED REPO COMMITS','commits'
+ return 'PUBLIC COMMIT ESTIMATE','estimated commits'
+
+def monthly_totals(days):
+ totals={}
+ for entry in sorted(days,key=lambda x:x['date']):
+  month=entry['date'][:7]; totals[month]=totals.get(month,0)+entry['count']
+ return sorted(totals.items())
+
 def graph(d):
- days=sorted(d.get('days',[]),key=lambda x:x['date']); lookup={x['date']:x.get('count',0) for x in days}
- first=date.fromisoformat(days[0]['date']) if days else date.today()-timedelta(days=370); first-=timedelta(days=(first.weekday()+1)%7)
- cells=[]
- for c in range(53):
+ days=sorted(d.get('days',[]),key=lambda x:x['date']); lookup={x['date']:x for x in days}
+ first=date.fromisoformat(days[0]['date']) if days else None
+ last=date.fromisoformat(days[-1]['date']) if days else None
+ anchor=first-timedelta(days=(first.weekday()+1)%7) if first else None
+ weeks=((last-anchor).days//7+1) if first else 53
+ step=min(13,680/max(weeks,1)); size=min(10,step-2)
+ colors=['#e4e4e1','#cbd5ff','#9db1ff','#6485ff',BLUE]
+ cells=[]; labels=[]; month=None; last_label_x=-100
+ for c in range(weeks):
   for r in range(7):
-   day=first+timedelta(days=c*7+r); n=lookup.get(day.isoformat(),0); level=0 if n==0 else 1 if n<=2 else 2 if n<=5 else 3 if n<=9 else 4
-   color=['#e4e4e1','#cbd5ff','#9db1ff','#6485ff',BLUE][level]; attr='' if STATIC else f'class="enter" style="animation-delay:{(c*7+r)*.006:.3f}s"'
-   cells.append(f'<rect x="{35+c*13}" y="{70+r*15}" width="10" height="10" rx="2" fill="{color}" {attr}/>')
- official=d.get('source','github_contributions')=='github_contributions'
- source_label='GITHUB CONTRIBUTIONS' if official else 'FEATURED REPO COMMITS'
+   day=anchor+timedelta(days=c*7+r) if anchor else None
+   stamp=day.isoformat() if day else ''
+   if days and stamp not in lookup: continue
+   entry=lookup.get(stamp,{}); n=entry.get('count',0); level=0 if n==0 else 1 if n<=2 else 2 if n<=5 else 3 if n<=9 else 4
+   if d.get('source')=='github_contributions':
+    level={'NONE':0,'FIRST_QUARTILE':1,'SECOND_QUARTILE':2,'THIRD_QUARTILE':3,'FOURTH_QUARTILE':4}.get(entry.get('level'),level)
+   x=35+c*step
+   if day and day.strftime('%Y-%m')!=month:
+    month=day.strftime('%Y-%m')
+    if x-last_label_x>=28 and x<=725:
+     labels.append(f'<text x="{x:.2f}" y="61" class="mono muted" font-size="9">{day.strftime("%b")}</text>'); last_label_x=x
+   attr='' if STATIC else f'class="enter" style="animation-delay:{(c*7+r)*.006:.3f}s"'
+   cells.append(f'<rect x="{x:.2f}" y="{70+r*15}" width="{size:.2f}" height="10" rx="2" fill="{colors[level]}" data-date="{stamp}" {attr}/>')
+ source_label,_=activity_labels(d)
  out=start(760,215,'Every day, in blue — '+source_label)
- out+='<text x="35" y="39" class="serif ink" font-size="27">Every day, <tspan fill="#315bff" font-style="italic">in blue</tspan></text>'+f'<text x="725" y="38" text-anchor="end" class="mono muted" font-size="9" letter-spacing="1.4">{("REFRESHED DAILY" if official else "PUBLIC REPOS ONLY")}</text>'+''.join(cells)
+ out+='<text x="35" y="39" class="serif ink" font-size="27">Every day, <tspan fill="#315bff" font-style="italic">in blue</tspan></text>'+f'<text x="725" y="38" text-anchor="end" class="mono muted" font-size="9" letter-spacing="1.1">{source_label}</text>'+''.join(labels)+''.join(cells)
  if not days:
   out+='<rect x="170" y="91" width="420" height="47" rx="9" fill="#f3f2ee" fill-opacity=".96" stroke="#d9d9d4"/><text x="380" y="110" text-anchor="middle" class="sans ink" font-size="13" font-weight="600">Awaiting public activity data</text><text x="380" y="127" text-anchor="middle" class="mono muted" font-size="9">CHECK PROFILE VISIBILITY TO ENABLE REFRESH</text>'
- for i in range(12): out+=f'<text x="{35+i*56}" y="190" class="mono muted" font-size="9">{(date.today().replace(day=1)-timedelta(days=i*30)).strftime("%b")}</text>'
+ if days: out+=f'<text x="35" y="190" class="mono muted" font-size="9">Through {e(last.isoformat())}</text>'
  out+='<text x="565" y="190" class="mono muted" font-size="9">less</text>'
- for i,c in enumerate(['#e4e4e1','#cbd5ff','#9db1ff','#6485ff',BLUE]): out+=f'<rect x="{595+i*15}" y="180" width="11" height="11" rx="2" fill="{c}"/>'
+ for i,c in enumerate(colors): out+=f'<rect x="{595+i*15}" y="180" width="11" height="11" rx="2" fill="{c}"/>'
  return out+'<text x="678" y="190" class="mono muted" font-size="9">more</text>'+end()
 
+def day_label(n): return f'{n} day' + ('' if n==1 else 's')
+
 def monthly(d):
- days=sorted(d.get('days',[]),key=lambda x:x['date']); today=date.today(); months=[]
- for off in reversed(range(12)):
-  first=(today.replace(day=1)-timedelta(days=off*30)).replace(day=1); key=first.strftime('%Y-%m'); months.append((first.strftime('%b'),sum(x.get('count',0) for x in days if x['date'].startswith(key))))
- has=bool(days); official=d.get('source','github_contributions')=='github_contributions'; noun='contributions' if official else 'commits'
- total=int(d.get('total',sum(x.get('count',0) for x in days))) if has else None; active=sum(x.get('count',0)>0 for x in days); best=max(months,key=lambda x:x[1]); counts={x['date']:x.get('count',0) for x in days}
- cur=0; day=today
- if counts.get(day.isoformat(),0)==0: day-=timedelta(days=1)
+ days=sorted(d.get('days',[]),key=lambda x:x['date']); months=monthly_totals(days)
+ has=bool(days); official=d.get('source','github_contributions')=='github_contributions'; heading,noun=activity_labels(d)
+ total=sum(x.get('count',0) for x in days) if has else None; active=sum(x.get('count',0)>0 for x in days); best=max((v for _,v in months),default=0); counts={x['date']:x.get('count',0) for x in days}
+ cur=0; day=date.fromisoformat(days[-1]['date']) if has else date.min
+ if has and counts.get(day.isoformat(),0)==0: day-=timedelta(days=1)
  while counts.get(day.isoformat(),0)>0: cur+=1; day-=timedelta(days=1)
- longest=run=0
- for x in days: run=run+1 if x.get('count',0)>0 else 0; longest=max(longest,run)
+ longest=run=0; prev=None
+ for x in days:
+  day=date.fromisoformat(x['date']); run=(run+1 if prev and day-prev==timedelta(days=1) else 1) if x.get('count',0)>0 else 0; longest=max(longest,run); prev=day
  busiest=max(days,key=lambda x:x.get('count',0),default={'count':0}).get('count',0)
- heading='THE LAST 12 MONTHS ON GITHUB' if official else 'PUBLIC COMMITS IN FEATURED REPOS'
- out=start(760,290,'The last 12 months — '+noun)+f'<text x="34" y="38" class="mono muted" font-size="10" letter-spacing="1.3">{heading}</text>'
- out+=f'<text x="34" y="87" class="serif ink" font-size="39">{(format(total,",") if total is not None else "Awaiting data")} <tspan font-style="italic">{(noun if total is not None else "")}</tspan></text>'
- maxv=max([v for _,v in months]+[1]); base=222; bh=112; bw=34; gap=15
- for i,(label,val) in enumerate(months):
-  h=max(3,bh*val/maxv); x=35+i*(bw+gap); y=base-h; color=BLUE if val==best[1] and val else INK; attr='' if STATIC else f'class="rise" style="animation-delay:{i*.07:.2f}s"'
-  out+=f'<rect x="{x}" y="{y:.1f}" width="{bw}" height="{h:.1f}" rx="4" fill="{color}" {attr}/><text x="{x+bw/2}" y="244" text-anchor="middle" class="mono muted" font-size="9">{label}</text>'
-  if val==best[1] and val: out+=f'<text x="{x+bw/2}" y="{y-8:.1f}" text-anchor="middle" class="mono blue" font-size="10">{val:,}</text>'
+ out=start(760,290,'Activity by month — '+noun)+f'<text x="34" y="38" class="mono muted" font-size="10" letter-spacing="1.1">{heading}</text>'
+ out+=f'<text x="34" y="87" class="serif ink" font-size="35">{(format(total,",") if total is not None else "Awaiting data")} <tspan font-style="italic">{(noun if total is not None else "")}</tspan></text>'
+ maxv=max(best,1); base=222; bh=105; step=450/max(len(months),1); bw=min(34,step-8)
+ for i,(key,val) in enumerate(months):
+  label=date.fromisoformat(key+'-01').strftime('%b'); h=max(3,bh*val/maxv); x=35+i*step; y=base-h; color=BLUE if val==best and val else INK; attr='' if STATIC else f'class="rise" style="animation-delay:{i*.07:.2f}s"'
+  out+=f'<rect x="{x:.2f}" y="{y:.1f}" width="{bw:.2f}" height="{h:.1f}" rx="4" fill="{color}" data-month="{key}" data-count="{val}" {attr}/><text x="{x+bw/2:.2f}" y="244" text-anchor="middle" class="mono muted" font-size="9">{label}</text>'
+  if val==best and val: out+=f'<text x="{x+bw/2:.2f}" y="{y-8:.1f}" text-anchor="middle" class="mono blue" font-size="10">{val:,}</text>'
+ if has: out+=f'<text x="35" y="272" class="mono muted" font-size="9">{e(days[0]["date"])} to {e(days[-1]["date"])}</text>'
  out+='<path d="M500 28V263" stroke="#deded9"/>'
  if days:
-  stats=[(f'{cur} days','current streak' if official else 'current commit streak'),(f'{longest} days','longest streak' if official else 'longest commit streak'),(f'{active} days','days with a contribution' if official else 'days with commits'),(str(busiest),'on the busiest day' if official else 'commits on the busiest day')]
+  stats=[(day_label(cur),'current streak' if official else 'current commit streak'),(day_label(longest),'longest streak' if official else 'longest commit streak'),(day_label(active),'days with a contribution' if official else 'days with commits'),(str(busiest),'on the busiest day' if official else 'commits on the busiest day')]
  else:
   stats=[('—','current streak'),('—','longest streak'),('—','days with a contribution'),('—','on the busiest day')]
  for i,(v,lbl) in enumerate(stats):

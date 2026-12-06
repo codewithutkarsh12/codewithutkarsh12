@@ -32,7 +32,9 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Fetch public contribution calendar
+      - name: Fetch contribution calendar
+        env:
+          PROFILE_ACTIVITY_TOKEN: ${{ secrets.PROFILE_ACTIVITY_TOKEN }}
         run: python scripts/fetch_contributions.py
 
       - name: Verify profile card generation
