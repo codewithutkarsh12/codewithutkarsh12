@@ -43,17 +43,18 @@
 </p>
 
 <!-- WEEKLY-ACTIVITY:START -->
-### Weekly Activity · 29 Nov – 5 Dec 2026
+### Weekly Activity · 5–11 Dec 2026
 
-28 personal commits across 3 active public repositories (10 public repositories checked).
+29 personal commits across 4 active public repositories (14 public repositories checked).
 
 | Project | Commits | Development highlights |
 | --- | ---: | --- |
-| [Animated ASCII Clear](https://github.com/codewithutkarsh12/animated-ascii-clear) | 13 | Portrait clarity, framing, motion and upload recovery |
-| [Portfolio](https://github.com/codewithutkarsh12/utkarsh-portfolio) | 10 | V3.5 sections, deployment configuration and release checks |
-| [LUMA Drone Studio](https://github.com/codewithutkarsh12/luma-drone-studio) | 5 | Drone portrait rendering, playback and V4.1 release |
+| [CampusPilot AI](https://github.com/codewithutkarsh12/CAMPUSPILOT-AI) | 19 | Academic dashboards, semester forecasts, privacy and gated authentication |
+| [Portfolio](https://github.com/codewithutkarsh12/utkarsh-portfolio) | 6 | V4–V6.5 releases, CampusPilot showcase and reversible scroll motion; three merged PRs |
+| [CampusFlow](https://github.com/codewithutkarsh12/CampusFlow) | 2 | Initial project and recovery engine demo |
+| [GitHub Profile](https://github.com/codewithutkarsh12/codewithutkarsh12) | 2 | Activity V2 calendar and responsive cards; weekly snapshot |
 
-<sub>Weekly snapshot uses commits attributed to this account on public repository default branches, 29 Nov–5 Dec UTC. Bot commits and other authors are excluded. This is a separate weekly public-commit snapshot, not an account-wide GitHub contribution count.</sub>
+<sub>Weekly snapshot counts unique commits attributed to this account on owned public repository default branches, 5–11 Dec UTC, including merge commits. Bot and other authors' commits are excluded. This is not an account-wide GitHub contribution count.</sub>
 <!-- WEEKLY-ACTIVITY:END -->
 
 ## Project Milestones
