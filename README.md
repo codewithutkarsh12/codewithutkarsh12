@@ -43,18 +43,15 @@
 </p>
 
 <!-- WEEKLY-ACTIVITY:START -->
-### Weekly Activity · 5–11 Dec 2026
+### Weekly Activity · 12–18 Dec 2026
 
-29 personal commits across 4 active public repositories (14 public repositories checked).
+1 personal commit across 1 active public repository (14 public repositories checked).
 
 | Project | Commits | Development highlights |
 | --- | ---: | --- |
-| [CampusPilot AI](https://github.com/codewithutkarsh12/CAMPUSPILOT-AI) | 19 | Academic dashboards, semester forecasts, privacy and gated authentication |
-| [Portfolio](https://github.com/codewithutkarsh12/utkarsh-portfolio) | 6 | V4–V6.5 releases, CampusPilot showcase and reversible scroll motion; three merged PRs |
-| [CampusFlow](https://github.com/codewithutkarsh12/CampusFlow) | 2 | Initial project and recovery engine demo |
-| [GitHub Profile](https://github.com/codewithutkarsh12/codewithutkarsh12) | 2 | Activity V2 calendar and responsive cards; weekly snapshot |
+| [GitHub Profile](https://github.com/codewithutkarsh12/codewithutkarsh12) | 1 | Verified weekly activity documentation refresh ([commit](https://github.com/codewithutkarsh12/codewithutkarsh12/commit/de87375e06c54f0dbe9eaf09e5292f13fc2a16e2)) |
 
-<sub>Weekly snapshot counts unique commits attributed to this account on owned public repository default branches, 5–11 Dec UTC, including merge commits. Bot and other authors' commits are excluded. This is not an account-wide GitHub contribution count.</sub>
+<sub>Weekly snapshot counts unique commits attributed to this account on owned public repository default branches, 12–18 Dec UTC, including merge commits. Bot and other authors' commits are excluded. This is not an account-wide GitHub contribution count.</sub>
 <!-- WEEKLY-ACTIVITY:END -->
 
 ## Project Milestones
