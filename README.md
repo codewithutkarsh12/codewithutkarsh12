@@ -43,15 +43,16 @@
 </p>
 
 <!-- WEEKLY-ACTIVITY:START -->
-### Weekly Activity · 12–18 Dec 2026
+### Weekly Activity · 20–26 Dec 2026
 
-1 personal commit across 1 active public repository (14 public repositories checked).
+6 personal commits across 2 active public repositories (15 public repositories checked).
 
 | Project | Commits | Development highlights |
 | --- | ---: | --- |
-| [GitHub Profile](https://github.com/codewithutkarsh12/codewithutkarsh12) | 1 | Verified weekly activity documentation refresh ([commit](https://github.com/codewithutkarsh12/codewithutkarsh12/commit/de87375e06c54f0dbe9eaf09e5292f13fc2a16e2)) |
+| [Portfolio](https://github.com/codewithutkarsh12/utkarsh-portfolio) | 5 | V3.5 portfolio flow and chapter dial; eight-viewport Playwright coverage; credential and icon alignment; CampusPilot evidence and device themes; certificate/project cards and typography refinements |
+| [GitHub Skills](https://github.com/codewithutkarsh12/github-skills) | 1 | Public repository initialized ([commit](https://github.com/codewithutkarsh12/github-skills/commit/a4c887405ba67d1bcb52fdb13f980cd3cce8cbbb)) |
 
-<sub>Weekly snapshot counts unique commits attributed to this account on owned public repository default branches, 12–18 Dec UTC, including merge commits. Bot and other authors' commits are excluded. This is not an account-wide GitHub contribution count.</sub>
+<sub>Weekly snapshot counts unique commits attributed to this account on owned public repository default branches, 20–26 Dec UTC, including merge commits. Bot and other authors' commits are excluded. All 15 public repositories were discovered; the commit scan returned no activity for the other 13. This is not an account-wide GitHub contribution count.</sub>
 <!-- WEEKLY-ACTIVITY:END -->
 
 ## Project Milestones
