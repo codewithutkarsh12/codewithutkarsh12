@@ -43,16 +43,15 @@
 </p>
 
 <!-- WEEKLY-ACTIVITY:START -->
-### Weekly Activity · 20–26 Dec 2026
+### Weekly Activity · 27 Dec 2026 – 2 Jan 2027
 
-6 personal commits across 2 active public repositories (15 public repositories checked).
+7 unique personal commits in 1 active public repository (17 owned public repositories discovered and checked).
 
 | Project | Commits | Development highlights |
 | --- | ---: | --- |
-| [Portfolio](https://github.com/codewithutkarsh12/utkarsh-portfolio) | 5 | V3.5 portfolio flow and chapter dial; eight-viewport Playwright coverage; credential and icon alignment; CampusPilot evidence and device themes; certificate/project cards and typography refinements |
-| [GitHub Skills](https://github.com/codewithutkarsh12/github-skills) | 1 | Public repository initialized ([commit](https://github.com/codewithutkarsh12/github-skills/commit/a4c887405ba67d1bcb52fdb13f980cd3cce8cbbb)) |
+| [ITG ESPORTS](https://github.com/codewithutkarsh12/ITG-ESPORTS-) | 7 | Created the repository and built the cinematic esports website; added founder/contact and Motion Lab effects; made contact navigation available across pages; addressed Floto homepage accessibility and UX findings; corrected regression-test matchers. [Merged PR #1](https://github.com/codewithutkarsh12/ITG-ESPORTS-/pull/1). |
 
-<sub>Weekly snapshot counts unique commits attributed to this account on owned public repository default branches, 20–26 Dec UTC, including merge commits. Bot and other authors' commits are excluded. All 15 public repositories were discovered; the commit scan returned no activity for the other 13. This is not an account-wide GitHub contribution count.</sub>
+<sub>Scope: unique commits attributed to codewithutkarsh12 on owned public repository default branches, 27 Dec 2026–2 Jan 2027 UTC; bot and other authors excluded; merge commits included. All 17 public repositories returned by the connected repository listing were checked. The GitHub connector's commit-search action exposes up to 100 results but no page cursor; this search returned 7 matching commits. This is a public-repository commit count, not an account-wide GitHub contribution total. The public profile's contribution activity is marked private in the page currently accessible to this run.</sub>
 <!-- WEEKLY-ACTIVITY:END -->
 
 ## Project Milestones
